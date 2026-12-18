@@ -1,0 +1,137 @@
+/* ==========================================================================
+   BUNORA — Responsive Rules (Matches Juices Reference Breakpoints)
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+  #navAuthSlot {
+    display: none !important;
+  }
+  .nav-links-custom {
+    position: fixed;
+    top: 78px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    background: rgba(24, 12, 8, 0.97);
+    backdrop-filter: blur(10px);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.35s ease;
+    z-index: 1020;
+  }
+  .nav-links-custom.is-open {
+    max-height: 420px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .arrow-left { left: 4%; }
+  .arrow-right { right: 4%; }
+  .about-container,
+  .assembly-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .offer-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .bunora-page {
+    min-height: auto;
+  }
+  .bunora-navbar {
+    padding: 0 12px;
+    height: 64px;
+  }
+  .brand-logo {
+    font-size: 17px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .brand-logo span {
+    display: none;
+  }
+  .brand-logo img {
+    width: 24px;
+    height: 24px;
+  }
+  .nav-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .nav-icon-pill {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .btn-order-pill {
+    padding: 6px 10px;
+    min-width: 36px;
+    height: 32px;
+    justify-content: center;
+    font-size: 12px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .mobile-menu-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+  .nav-links-custom {
+    top: 64px;
+  }
+  .nav-actions .btn-login-pill {
+    display: none;
+  }
+  .nav-links-custom .btn-login-pill {
+    display: inline-flex;
+    justify-content: center;
+  }
+  .hero {
+    min-height: auto;
+    padding: 66px 18px 350px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 10vw, 54px);
+    margin-top: 4px;
+  }
+  .ingredient-decoration {
+    width: 82px;
+    height: 70px;
+    top: 16px;
+    opacity: 0.94;
+  }
+  .ingredient-decoration-left { left: 12px; }
+  .ingredient-decoration-right { right: 12px; }
+  .burger-stage {
+    bottom: -95px;
+    width: min(400px, 90vw);
+  }
+  .side-info,
+  .floating-label {
+    display: none;
+  }
+  .arrow-left { left: 12px; top: auto; bottom: 125px; }
+  .arrow-right { right: 12px; top: auto; bottom: 125px; }
+  .menu-card {
+    flex: 1 1 100%;
+  }
+  .about-gallery {
+    height: 280px;
+  }
+  .about-text {
+    text-align: center;
+  }
+  .assembly-chips {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUNORA | Premium Gourmet Burgers</title>
+  <meta name="description" content="BUNORA — The Art of Burgers. Crafted to Crave. Made to Love.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="loader" id="bunoraLoader" aria-hidden="true">
+    <div class="loader-glow-line"></div>
+    <span class="sparkle sp1"></span>
+    <span class="sparkle sp2"></span>
+    <span class="sparkle sp3"></span>
+    <span class="sparkle sp4"></span>
+
+    <div class="loader-emblem">
+      <span class="loader-ring"></span>
+      <img src="images/logo/bunora-logo.svg" alt="BUNORA Emblem">
+    </div>
+    <div class="loader-title">BUNORA</div>
+    <div class="loader-tagline">Crafted to Crave. Made to Love.</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar-fill" id="loaderBarFill"></div>
+    </div>
+    <div class="loader-pct" id="loaderPct">0%</div>
+  </div>
+
+  <!-- Hero Shell -->
+  <div class="bunora-page" id="bunoraPage">
+
+    <!-- Navbar -->
+    <header class="bunora-navbar" id="top">
+      <a href="#top" class="brand-logo">
+        <img src="images/logo/bunora-logo.svg" alt="BUNORA Logo">
+        BUNORA <span>Burgers.</span>
+      </a>
+
+      <nav class="nav-links-custom" id="navLinksCustom" aria-label="Main navigation">
+        <a href="#top" class="active">Home</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#offers">Special Offers</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <div id="mobileAuthSlot" class="d-lg-none w-100 text-center mt-1">
+          <button type="button" class="btn-login-pill" data-bs-toggle="modal" data-bs-target="#bunoraLoginModal">Login</button>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-icon-pill" type="button" data-bs-toggle="modal" data-bs-target="#bunoraSearchModal" aria-label="Search Menu">
+          <i class="bi bi-search"></i>
+        </button>
+        <button class="nav-icon-pill" type="button" data-bs-toggle="modal" data-bs-target="#bunoraWishlistModal" aria-label="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="wishlist-badge wishlist-count-badge is-empty">0</span>
+        </button>
+        <div id="navAuthSlot" class="d-none d-lg-flex align-items-center gap-2">
+          <button type="button" class="btn-login-pill" data-bs-toggle="modal" data-bs-target="#bunoraLoginModal">Login</button>
+        </div>
+        <button type="button" class="btn-order-pill" data-bs-toggle="modal" data-bs-target="#bunoraCartModal" aria-label="Open Cart">
+          <i class="bi bi-bag-fill d-sm-none"></i>
+          <span class="d-none d-sm-inline">Order Now</span>
+          <span class="cart-badge cart-count-badge is-empty">0</span>
+          <span class="d-none d-sm-inline" aria-hidden="true">↗</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </header>
+
+    <!-- Hero Carousel (Clean Title + Order Now & Explore Menu + Dynamic Ingredients) -->
+    <section class="hero" id="home">
+      <div class="ingredient-decoration ingredient-decoration-left" id="heroLeftIngredientWrap">
+        <img src="images/ingredients/tomato.png" alt="Fresh Heirloom Tomatoes" id="heroLeftIngredientImg">
+      </div>
+      <div class="ingredient-decoration ingredient-decoration-right" id="heroRightIngredientWrap">
+        <img src="images/ingredients/lettuce.png" alt="Crisp Butter Lettuce" id="heroRightIngredientImg">
+      </div>
+      <span class="float-sesame s1"></span>
+      <span class="float-sesame s2"></span>
+      <span class="float-sesame s3"></span>
+      <span class="float-sesame s4"></span>
+
+      <!-- Top Copy: Only Eyebrow & Burger Name (Clean Juices Style, No Carousel Buttons) -->
+      <div class="hero-content" id="heroContent">
+        <div class="hero-eyebrow" id="heroEyebrow">BUNORA · FRESHLY SEARED</div>
+        <h1 id="heroTitle">Bite Into Happiness.</h1>
+      </div>
+
+      <!-- Side Slider Arrows -->
+      <button type="button" class="slider-arrow arrow-left" id="heroPrevBtn" aria-label="Previous burger">‹</button>
+      <button type="button" class="slider-arrow arrow-right" id="heroNextBtn" aria-label="Next burger">›</button>
+
+      <!-- Half-Peek Circular Burger Stage -->
+      <div class="burger-stage">
+        <span class="outer-ring"></span>
+        <span class="middle-ring"></span>
+        <span class="inner-ring"></span>
+
+        <svg class="orbit-text" viewBox="0 0 500 500" aria-hidden="true">
+          <defs>
+            <path id="bunoraOrbitPath" d="M 250, 250 m -208, 0 a 208,208 0 1,1 416,0 a 208,208 0 1,1 -416,0" />
+          </defs>
+          <text>
+            <textPath id="heroOrbitTextPath" href="#bunoraOrbitPath" startOffset="0%">
+              MOLTEN CHEDDAR • DOUBLE SMASH • SESAME BRIOCHE • FLAME SEARED •
+            </textPath>
+          </text>
+        </svg>
+
+        <div class="burger-photo" id="burgerPhoto">
+          <div class="burger-photo-float">
+            <div class="burger-photo-frame is-cutout" id="burgerPhotoFrame">
+              <img src="images/burgers/hero-cutout.png" alt="BUNORA Gourmet Double Cheeseburger" id="heroBurgerImg">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Labels & Dots -->
+      <div class="side-info side-left" id="heroSlideCounter">01 — 05 / BURGER COLLECTION</div>
+      <div class="floating-label">HANDCRAFTED WITH LOVE · SEARED FRESH EVERY DAY</div>
+      <div class="slide-count" id="heroDots"></div>
+      <div class="side-info side-right">TASTE THE DIFFERENCE</div>
+    </section>
+
+  </div>
+
+  <!-- Menu Section (With Inline Filter Pills) -->
+  <section class="content-section" id="menu">
+    <h2 class="section-heading">Our Burger <span>Menu</span></h2>
+    <p class="section-subtitle">
+      Discover our freshly flame-seared gourmet burgers, crafted with melted aged cheeses, crisp farm greens, and toasted brioche buns.
+    </p>
+
+    <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+      <button type="button" class="filter-pill-btn active" data-filter-cat="All">All Burgers</button>
+      <button type="button" class="filter-pill-btn" data-filter-cat="Signature Beef">Signature Beef</button>
+      <button type="button" class="filter-pill-btn" data-filter-cat="Smokehouse">Smokehouse</button>
+      <button type="button" class="filter-pill-btn" data-filter-cat="Crispy Poultry">Crispy Chicken</button>
+      <button type="button" class="filter-pill-btn" data-filter-cat="Spicy Specials">Spicy</button>
+      <button type="button" class="filter-pill-btn" data-filter-cat="Gourmet Artisanal">Artisanal</button>
+      <button type="button" class="filter-pill-btn" data-filter-cat="Plant & Veggie">Veggie</button>
+    </div>
+
+    <div class="menu-cards" id="homeMenuGrid"></div>
+  </section>
+
+  <!-- Interactive 6-Layer Burger Assembly Showcase -->
+  <section class="assembly-band" id="assembly">
+    <div class="assembly-container">
+      <div class="assembly-stage-card" id="assemblyStageCard">
+        <div class="assembly-stack">
+          <div class="assembly-layer layer-top-bun" data-layer="top-bun">
+            <img src="images/ingredients/top-bun.png" alt="Toasted Sesame Top Bun">
+            <span class="layer-tag">Sesame Brioche Crown</span>
+          </div>
+          <div class="assembly-layer layer-tomato" data-layer="tomato">
+            <img src="images/ingredients/tomato.png" alt="Heirloom Tomato Slices">
+            <span class="layer-tag">Vine-Ripened Tomatoes</span>
+          </div>
+          <div class="assembly-layer layer-lettuce" data-layer="lettuce">
+            <img src="images/ingredients/lettuce.png" alt="Crisp Butter Lettuce">
+            <span class="layer-tag">Crisp Butter Lettuce</span>
+          </div>
+          <div class="assembly-layer layer-cheese" data-layer="cheese">
+            <img src="images/ingredients/cheese.png" alt="Melted Aged Cheddar">
+            <span class="layer-tag">Molten Aged Cheddar</span>
+          </div>
+          <div class="assembly-layer layer-patty" data-layer="patty">
+            <img src="images/ingredients/patty.png" alt="Chargrilled Beef Patty">
+            <span class="layer-tag">450°F Seared Smash Patty</span>
+          </div>
+          <div class="assembly-layer layer-bottom-bun" data-layer="bottom-bun">
+            <img src="images/ingredients/bottom-bun.png" alt="Toasted Bottom Bun">
+            <span class="layer-tag">Butter-Toasted Base</span>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-2 position-relative" style="z-index:8;">
+          <button type="button" class="hero-btn-primary border-0 py-2 px-3" id="assemblyToggleBtn">
+            <i class="bi bi-arrows-expand"></i> Explode Layers
+          </button>
+          <button type="button" class="hero-btn-outline py-2 px-3" id="assemblyReplayBtn">
+            <i class="bi bi-arrow-clockwise"></i> Replay
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="about-eyebrow" style="color:var(--accent-gold);">ANATOMY OF PERFECTION</div>
+        <h2 class="section-heading text-white text-start">Built Layer by <span style="color:var(--accent-gold);">Delicious Layer</span></h2>
+        <p class="text-white-50 mb-0" style="font-size:14.5px;line-height:1.7;">
+          Hover any ingredient or explode the stack to inspect every handcrafted element—from our daily-baked sesame brioche to our 450°F caramelized smash patty.
+        </p>
+
+        <div class="assembly-chips">
+          <div class="assembly-step-item" data-layer="top-bun">
+            <span class="assembly-step-num">01</span>
+            <span class="small fw-semibold">Sesame Brioche</span>
+          </div>
+          <div class="assembly-step-item" data-layer="tomato">
+            <span class="assembly-step-num">02</span>
+            <span class="small fw-semibold">Vine Tomatoes</span>
+          </div>
+          <div class="assembly-step-item" data-layer="lettuce">
+            <span class="assembly-step-num">03</span>
+            <span class="small fw-semibold">Butter Lettuce</span>
+          </div>
+          <div class="assembly-step-item" data-layer="cheese">
+            <span class="assembly-step-num">04</span>
+            <span class="small fw-semibold">Molten Cheddar</span>
+          </div>
+          <div class="assembly-step-item" data-layer="patty">
+            <span class="assembly-step-num">05</span>
+            <span class="small fw-semibold">450°F Smash Patty</span>
+          </div>
+          <div class="assembly-step-item" data-layer="bottom-bun">
+            <span class="assembly-step-num">06</span>
+            <span class="small fw-semibold">Toasted Base Bun</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section (2x2 Gallery) -->
+  <section class="about-section" id="about">
+    <div class="about-container">
+      <div class="about-gallery reveal-item">
+        <div class="about-gallery-tile"><img src="images/backgrounds/about-kitchen.jpg" alt="BUNORA Chef Grilling Burgers"></div>
+        <div class="about-gallery-tile"><img src="images/burgers/classic-cheeseburger.jpg" alt="Classic Cheeseburger"></div>
+        <div class="about-gallery-tile"><img src="images/burgers/double-smash-burger.jpg" alt="Double Smash Burger"></div>
+        <div class="about-gallery-tile"><img src="images/backgrounds/offer-combo.jpg" alt="BUNORA Burger & Fries Combo"></div>
+      </div>
+
+      <div class="about-text reveal-item">
+        <div class="about-eyebrow">OUR STORY</div>
+        <h2>About <span>BUNORA</span></h2>
+        <p>
+          At BUNORA, every burger is crafted with obsession—freshly ground prime cuts smashed at 450°F for lacy caramelized edges, paired with melted aged cheeses and crisp farm-to-bun produce.
+        </p>
+        <p>
+          Our artisan potato-brioche buns are baked golden each morning, sealed with cultured butter, and finished with slow-simmered house sauces for unforgettable flavor in every bite.
+        </p>
+        <a href="#menu" class="about-btn text-decoration-none">
+          EXPLORE OUR MENU <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Offers Section -->
+  <section class="content-section" id="offers">
+    <h2 class="section-heading">Special <span>Offers</span></h2>
+    <p class="section-subtitle">
+      Craving more for less? Tap any promo code below to apply instant savings to your BUNORA order.
+    </p>
+
+    <div class="offer-card-grid">
+      <div class="offer-tile reveal-item">
+        <div>
+          <span class="badge bg-warning-subtle text-dark rounded-pill px-3 py-1 mb-2 fw-bold">MOST POPULAR</span>
+          <h4 style="font-family:var(--font-display);font-weight:700;color:var(--text-dark);">Buy 2 Burgers, Get 1 Free</h4>
+          <p class="small text-muted mb-3">Add any 3 gourmet burgers to your order and get the third burger free.</p>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <button type="button" class="offer-code-btn" data-copy-promo="BOGO3">BOGO3 <i class="bi bi-copy"></i></button>
+          <a href="#menu" class="small fw-bold" style="color:var(--accent-terracotta);">Pick Trio →</a>
+        </div>
+      </div>
+
+      <div class="offer-tile reveal-item">
+        <div>
+          <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-1 mb-2 fw-bold">FLAT 20% OFF</span>
+          <h4 style="font-family:var(--font-display);font-weight:700;color:var(--text-dark);">First Feast Discount</h4>
+          <p class="small text-muted mb-3">Enjoy 20% instant savings across every handcrafted burger in our menu.</p>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <button type="button" class="offer-code-btn" data-copy-promo="BUNORA20">BUNORA20 <i class="bi bi-copy"></i></button>
+          <button type="button" class="btn btn-link p-0 small fw-bold text-decoration-none" style="color:var(--accent-terracotta);" data-bs-toggle="modal" data-bs-target="#bunoraCartModal">Open Cart →</button>
+        </div>
+      </div>
+
+      <div class="offer-tile reveal-item">
+        <div>
+          <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1 mb-2 fw-bold">WEEKEND SPECIAL</span>
+          <h4 style="font-family:var(--font-display);font-weight:700;color:var(--text-dark);">Free Delivery Feast</h4>
+          <p class="small text-muted mb-3">Zero delivery charges automatically on all orders above ₹699.</p>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="fw-bold fs-5" style="color:var(--accent-terracotta);font-family:var(--font-display);">₹0 Delivery</span>
+          <a href="#menu" class="menu-add-btn text-decoration-none">Order Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section (No Map, No Redirection, Clean Inline Form) -->
+  <section class="content-section-beige" id="contact">
+    <h2 class="section-heading">Contact <span>Us</span></h2>
+    <p class="section-subtitle">
+      Visit our flagship grill or reach out directly for table bookings, events, and takeaway orders.
+    </p>
+
+    <div class="contact-info-block mb-4">
+      <div><strong>Location:</strong> 100 Feet Road, Indiranagar, Bengaluru, Karnataka</div>
+      <div><strong>Phone:</strong> +91 98765 43210</div>
+      <div><strong>Email:</strong> hello@bunora.in</div>
+      <div><strong>Opening Hours:</strong> 11:00 AM – 11:30 PM Daily</div>
+    </div>
+
+    <div class="mx-auto bg-white p-4 rounded-4 shadow-sm border text-start" style="max-width:620px;">
+      <form class="bunora-contact-form">
+        <div class="row g-2">
+          <div class="col-sm-6">
+            <input type="text" class="form-control bunora-input" placeholder="Your Name" required>
+          </div>
+          <div class="col-sm-6">
+            <input type="email" class="form-control bunora-input" placeholder="Email Address" required>
+          </div>
+          <div class="col-12">
+            <textarea rows="3" class="form-control bunora-input" placeholder="Message or table reservation details..." required></textarea>
+          </div>
+          <div class="col-12 text-center mt-2">
+            <button type="submit" class="about-btn mt-0">Send Message ↗</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25 align-items-start text-start">
+        <div class="col-lg-5">
+          <a href="#top" class="brand-logo fs-4 mb-2 d-inline-flex">
+            <img src="images/logo/bunora-logo.svg" alt="BUNORA Logo">
+            BUNORA <span>Burgers.</span>
+          </a>
+          <p class="small text-white-50 mb-3" style="max-width:340px;line-height:1.65;">
+            The Art of Burgers. Hand-smashed prime patties, melted aged cheddar, and butter-toasted sesame brioche—crafted to crave, made to love.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="#contact" class="footer-social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#contact" class="footer-social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#contact" class="footer-social-btn" aria-label="Twitter X"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="footer-col-title">Explore</div>
+          <ul class="footer-nav-list">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#assembly">Burger Craft</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#offers">Special Offers</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <div class="footer-col-title">Grill &amp; Hours</div>
+          <ul class="footer-nav-list">
+            <li><i class="bi bi-geo-alt text-warning me-2"></i>100 Feet Road, Indiranagar, Bengaluru</li>
+            <li><i class="bi bi-telephone text-warning me-2"></i>+91 98765 43210</li>
+            <li><i class="bi bi-envelope text-warning me-2"></i>hello@bunora.in</li>
+            <li><i class="bi bi-clock text-warning me-2"></i>11:00 AM – 11:30 PM Daily</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-3 gap-2 small text-white-50">
+        <div>© 2026 BUNORA — The Art of Burgers. All Rights Reserved.</div>
+        <div>Crafted to Crave. Made to Love.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals: Search, Wishlist, Simple Login, Product Details, Cart & Checkout -->
+  <div class="modal fade bunora-modal" id="bunoraSearchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" style="font-family:var(--font-display);">Search BUNORA Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="input-group mb-3">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+            <input type="text" id="globalSearchInput" class="form-control bunora-input border-start-0" placeholder="Search burgers, bacon, peri peri, veggie...">
+          </div>
+          <div id="globalSearchResults" class="d-grid gap-2" style="max-height:360px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade bunora-modal" id="bunoraWishlistModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" style="font-family:var(--font-display);">Your Saved Burgers</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="globalWishlistBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade bunora-modal" id="bunoraLoginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-2">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" style="font-family:var(--font-display);">Quick Sign In</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-3">Sign in quickly for saved favorites and express orders (demo mode).</p>
+          <div id="simpleLoginErr" class="alert alert-danger d-none small py-2"></div>
+          <form id="simpleLoginForm" class="d-grid gap-3">
+            <div>
+              <label class="form-label small fw-semibold">Name</label>
+              <input type="text" id="simpleLoginName" class="form-control bunora-input" placeholder="Your Name">
+            </div>
+            <div>
+              <label class="form-label small fw-semibold">Email</label>
+              <input type="email" id="simpleLoginEmail" class="form-control bunora-input" placeholder="you@example.com" required>
+            </div>
+            <div>
+              <label class="form-label small fw-semibold">Password</label>
+              <div class="position-relative">
+                <input type="password" id="simpleLoginPwd" class="form-control bunora-input pe-5" placeholder="Password" required>
+                <button type="button" id="simplePwdToggle" class="btn btn-sm border-0 position-absolute top-50 end-0 translate-middle-y me-1 text-muted">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="about-btn w-100 justify-content-center py-2 mt-1">Continue to BUNORA ↗</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade bunora-modal" id="bunoraProductModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content p-2">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" style="font-family:var(--font-display);">Burger Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="productDetailModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade bunora-modal" id="bunoraCartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content p-2">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" style="font-family:var(--font-display);">Your BUNORA Order</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="cartModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

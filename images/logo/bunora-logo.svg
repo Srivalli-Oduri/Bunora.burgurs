@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bunGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd36b"/>
+      <stop offset="100%" stop-color="#d94a27"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="#18110e" stroke="url(#bunGrad)" stroke-width="2.5"/>
+  <path d="M16 26C16 17.5 23.2 12 32 12C40.8 12 48 17.5 48 26H16Z" fill="url(#bunGrad)"/>
+  <circle cx="25" cy="19" r="1.3" fill="#fffaf4"/>
+  <circle cx="32" cy="16.5" r="1.3" fill="#fffaf4"/>
+  <circle cx="39" cy="19" r="1.3" fill="#fffaf4"/>
+  <circle cx="29" cy="22" r="1.2" fill="#fffaf4"/>
+  <circle cx="36" cy="22" r="1.2" fill="#fffaf4"/>
+  <path d="M14 29.5C17 27.5 20 31.5 23 29.5C26 27.5 29 31.5 32 29.5C35 27.5 38 31.5 41 29.5C44 27.5 47 31.5 50 29.5" stroke="#6cc24a" stroke-width="2.8" stroke-linecap="round"/>
+  <rect x="14.5" y="33" width="35" height="6.5" rx="3.2" fill="#5e2c14"/>
+  <path d="M16 33H48L44 37.5L40 34.5L35 38L29 34.5L23 38L16 33Z" fill="#ffd36b"/>
+  <path d="M16 42H48C48 46.2 44.6 49.5 40.5 49.5H23.5C19.4 49.5 16 46.2 16 42Z" fill="#e59a38"/>
+</svg>
