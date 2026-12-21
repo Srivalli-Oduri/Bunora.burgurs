@@ -1,6 +1,4 @@
-/* ==========================================================================
-   BUNORA — The Art of Burgers (Styled after Juices Reference DNA)
-   ========================================================================== */
+
 
 :root {
   --bg-hero: linear-gradient(135deg, #3b0715, #9e1835, #4b081c);
@@ -346,7 +344,7 @@ img {
   cursor: pointer;
 }
 
-/* ---------- Hero Section (Exact Juices Half-Peek Composition) ---------- */
+/* ---------- Hero Section (Full Centered Burger Inside Concentric Circles) ---------- */
 .hero {
   position: relative;
   min-height: calc(100vh - 78px);
@@ -354,8 +352,10 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 10px;
   text-align: center;
-  padding: 28px 20px 0;
+  padding: 20px 20px 76px;
   overflow: hidden;
   isolation: isolate;
   z-index: 2;
@@ -367,9 +367,9 @@ img {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 135px;
+  height: 110px;
   z-index: 6;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.22) 55%, transparent 100%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45) 0%, transparent 100%);
   pointer-events: none;
 }
 
@@ -446,16 +446,18 @@ img {
   color: #ffe0a0;
 }
 
-/* Circular Half-Peek Burger Stage (Positioned Cleanly Below Title & Buttons) */
+/* Circular Burger Stage (Full Unclipped Burger Centered Inside Circles) */
 .burger-stage {
-  position: absolute;
-  left: 50%;
-  bottom: -215px;
-  transform: translateX(-50%);
-  width: min(550px, 78vw);
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  margin: 6px auto 0;
+  width: min(465px, 56vh, 84vw);
   aspect-ratio: 1;
-  z-index: 2;
+  z-index: 4;
   perspective: 1100px;
+  flex-shrink: 0;
 }
 
 .outer-ring,
@@ -536,19 +538,152 @@ img {
 }
 
 .burger-photo-frame.is-cutout {
-  border: none;
-  box-shadow: none;
-  background: transparent;
-  overflow: visible;
+  border: 10px solid rgba(255, 231, 190, 0.9);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.09), 0 25px 70px rgba(0, 0, 0, 0.35);
+  background: radial-gradient(circle at 50% 48%, rgba(255, 224, 150, 0.44) 0%, rgba(196, 102, 36, 0.25) 55%, #2b150c 100%);
+  overflow: hidden;
 }
 
 .burger-photo-frame.is-cutout img {
   object-fit: contain;
-  width: 96%;
-  height: 96%;
-  transform: translateY(-28px);
-  filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.58));
+  width: 88%;
+  height: 88%;
+  transform: none;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55));
 }
+
+/* Slide 1 Hero Falling-Layer Burger Assembly */
+.hero-assembly-stage {
+  display: none;
+  position: relative;
+  width: 86%;
+  height: 86%;
+}
+
+.burger-photo-frame.is-layer-hero #heroBurgerImg,
+.burger-photo-frame.is-slice-hero #heroBurgerImg {
+  display: none;
+}
+
+.burger-photo-frame.is-layer-hero .hero-assembly-stage {
+  display: block;
+}
+
+.hero-slice-stage {
+  display: none;
+  position: relative;
+  width: 90%;
+  height: 90%;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.28));
+}
+
+.burger-photo-frame.is-slice-hero .hero-slice-stage {
+  display: block;
+}
+
+.hero-slice {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.68s cubic-bezier(0.22, 1.22, 0.36, 1), opacity 0.32s ease;
+}
+
+.hero-slice.no-anim {
+  transition: none !important;
+}
+
+.hero-slice img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(1.16) saturate(1.1);
+}
+
+/* 6 Seamless Touching Horizontal Slices (Zero Overlap Bands) */
+.slice-1 { z-index: 1; clip-path: inset(75% 0 0% 0); }
+.slice-2 { z-index: 2; clip-path: inset(58% 0 25% 0); }
+.slice-3 { z-index: 3; clip-path: inset(45% 0 42% 0); }
+.slice-4 { z-index: 4; clip-path: inset(32% 0 55% 0); }
+.slice-5 { z-index: 5; clip-path: inset(21% 0 68% 0); }
+.slice-6 { z-index: 6; clip-path: inset(0% 0 79% 0); }
+
+.hero-slice:not(.is-dropped).slice-1 { transform: translateY(65px) scale(0.95); opacity: 0; }
+.hero-slice:not(.is-dropped).slice-2,
+.hero-slice:not(.is-dropped).slice-3,
+.hero-slice:not(.is-dropped).slice-4,
+.hero-slice:not(.is-dropped).slice-5,
+.hero-slice:not(.is-dropped).slice-6 {
+  transform: translateY(-190px) scale(0.96);
+  opacity: 0;
+}
+
+.hero-layer {
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.68s cubic-bezier(0.22, 1.22, 0.36, 1), opacity 0.35s ease;
+}
+
+.hero-layer.no-anim {
+  transition: none !important;
+}
+
+.hero-layer img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(1.16) saturate(1.1) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+}
+
+.hl-patty img,
+.hl-patty-top img {
+  filter: brightness(1.32) contrast(1.04) saturate(1.12) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22));
+}
+
+.hl-bottom-bun img {
+  filter: brightness(1.24) saturate(1.1) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
+}
+
+.hl-top-bun    { z-index: 8; width: 88%; top: 10%; transform: translate(-50%, 0); }
+.hl-tomato     { z-index: 7; width: 84%; top: 32%; transform: translate(-50%, 0); }
+.hl-lettuce    { z-index: 6; width: 96%; top: 41%; transform: translate(-50%, 0); }
+.hl-cheese-top { z-index: 5; width: 92%; top: 45%; transform: translate(-50%, 0); display: none; }
+.hl-patty-top  { z-index: 4; width: 92%; top: 51%; transform: translate(-50%, 0); display: none; }
+.hl-cheese     { z-index: 3; width: 92%; top: 50%; transform: translate(-50%, 0); }
+.hl-patty      { z-index: 2; width: 92%; top: 58%; transform: translate(-50%, 0); }
+.hl-bottom-bun { z-index: 1; width: 86%; top: 70%; transform: translate(-50%, 0); }
+
+/* Double Smash variant (Slide 3) spreads slightly to fit both patties */
+.hero-assembly-stage.is-double .hl-top-bun    { top: 4%; }
+.hero-assembly-stage.is-double .hl-tomato     { display: none; }
+.hero-assembly-stage.is-double .hl-lettuce    { top: 28%; }
+.hero-assembly-stage.is-double .hl-cheese-top { display: flex; top: 36%; }
+.hero-assembly-stage.is-double .hl-patty-top  { display: flex; top: 44%; }
+.hero-assembly-stage.is-double .hl-cheese     { top: 54%; }
+.hero-assembly-stage.is-double .hl-patty      { top: 62%; }
+.hero-assembly-stage.is-double .hl-bottom-bun { top: 74%; }
+
+/* Crispy Chicken golden crust variant (Slide 4) */
+.hero-assembly-stage.is-chicken .hl-patty img {
+  filter: brightness(1.48) sepia(0.35) saturate(1.45) hue-rotate(8deg) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+}
+
+/* Smokehouse BBQ Bacon glaze variant (Slide 5) */
+.hero-assembly-stage.is-bbq .hl-cheese-top { display: flex; top: 42%; }
+.hero-assembly-stage.is-bbq .hl-patty img {
+  filter: brightness(1.28) saturate(1.25) contrast(1.06) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+}
+
+.hero-layer:not(.is-dropped).hl-bottom-bun { transform: translate(-50%, 75px) scale(0.94); opacity: 0; }
+.hero-layer:not(.is-dropped).hl-patty      { transform: translate(-50%, -220px) scale(0.96); opacity: 0; }
+.hero-layer:not(.is-dropped).hl-cheese     { transform: translate(-50%, -230px) scale(0.96); opacity: 0; }
+.hero-layer:not(.is-dropped).hl-patty-top  { transform: translate(-50%, -235px) scale(0.96); opacity: 0; }
+.hero-layer:not(.is-dropped).hl-cheese-top { transform: translate(-50%, -240px) scale(0.96); opacity: 0; }
+.hero-layer:not(.is-dropped).hl-lettuce    { transform: translate(-50%, -245px) scale(0.96); opacity: 0; }
+.hero-layer:not(.is-dropped).hl-tomato     { transform: translate(-50%, -250px) scale(0.96); opacity: 0; }
+.hero-layer:not(.is-dropped).hl-top-bun    { transform: translate(-50%, -260px) scale(0.96); opacity: 0; }
 
 /* Floating Corner Ingredients */
 .ingredient-decoration {
@@ -578,7 +713,8 @@ img {
 /* Side Slider Arrows */
 .slider-arrow {
   position: absolute;
-  top: 63%;
+  top: 55%;
+  transform: translateY(-50%);
   width: 43px;
   height: 43px;
   border-radius: 50%;
@@ -620,7 +756,7 @@ img {
 
 .floating-label {
   position: absolute;
-  bottom: 52px;
+  bottom: 46px;
   left: 50%;
   transform: translateX(-50%);
   font-size: 10.5px;
@@ -635,7 +771,7 @@ img {
 
 .slide-count {
   position: absolute;
-  bottom: 27px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -868,14 +1004,14 @@ img {
 }
 
 .menu-add-btn.is-added {
-  background: #237a4b;
-  border-color: #237a4b;
+  background: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
   color: #ffffff;
 }
 
 .menu-add-btn.is-added:hover {
-  background: #1b633c;
-  border-color: #1b633c;
+  background: var(--accent-terracotta-hover);
+  border-color: var(--accent-terracotta-hover);
 }
 
 /* ---------- Interactive Burger Assembly Band ---------- */
@@ -921,14 +1057,26 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+  transition: transform 0.68s cubic-bezier(0.22, 1.22, 0.36, 1), opacity 0.35s ease;
   cursor: pointer;
+}
+
+.assembly-layer.no-anim {
+  transition: none !important;
 }
 
 .assembly-layer img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.48));
+  filter: brightness(1.16) saturate(1.1) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22));
+}
+
+.layer-patty img {
+  filter: brightness(1.32) contrast(1.04) saturate(1.12) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22));
+}
+
+.layer-bottom-bun img {
+  filter: brightness(1.24) saturate(1.1) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
 }
 
 .assembly-layer .layer-tag {
@@ -961,19 +1109,20 @@ img {
 .layer-patty      { z-index: 2; width: 92%; transform: translate(-50%, 148px); }
 .layer-bottom-bun { z-index: 1; width: 86%; transform: translate(-50%, 184px); }
 
-.assembly-stage-card:not(.is-assembled) .layer-top-bun    { transform: translate(-50%, -120px); opacity: 0; }
-.assembly-stage-card:not(.is-assembled) .layer-tomato     { transform: translate(-110%, 30px) rotate(-8deg); opacity: 0; }
-.assembly-stage-card:not(.is-assembled) .layer-lettuce    { transform: translate(20%, 65px) rotate(6deg); opacity: 0; }
-.assembly-stage-card:not(.is-assembled) .layer-cheese     { transform: translate(-110%, 115px); opacity: 0; }
-.assembly-stage-card:not(.is-assembled) .layer-patty      { transform: translate(20%, 155px); opacity: 0; }
-.assembly-stage-card:not(.is-assembled) .layer-bottom-bun { transform: translate(-50%, 260px); opacity: 0; }
+/* Pre-drop positions: Base settles first, upper layers wait overhead to fall one-by-one onto base */
+.assembly-layer:not(.is-dropped).layer-bottom-bun { transform: translate(-50%, 245px) scale(0.94); opacity: 0; }
+.assembly-layer:not(.is-dropped).layer-patty      { transform: translate(-50%, -210px) scale(0.96); opacity: 0; }
+.assembly-layer:not(.is-dropped).layer-cheese     { transform: translate(-50%, -220px) scale(0.96); opacity: 0; }
+.assembly-layer:not(.is-dropped).layer-lettuce    { transform: translate(-50%, -230px) scale(0.96); opacity: 0; }
+.assembly-layer:not(.is-dropped).layer-tomato     { transform: translate(-50%, -240px) scale(0.96); opacity: 0; }
+.assembly-layer:not(.is-dropped).layer-top-bun    { transform: translate(-50%, -250px) scale(0.96); opacity: 0; }
 
-.assembly-stage-card.is-exploded .layer-top-bun    { transform: translate(-50%, -22px); }
-.assembly-stage-card.is-exploded .layer-tomato     { transform: translate(-50%, 36px); }
-.assembly-stage-card.is-exploded .layer-lettuce    { transform: translate(-50%, 86px); }
-.assembly-stage-card.is-exploded .layer-cheese     { transform: translate(-50%, 132px); }
-.assembly-stage-card.is-exploded .layer-patty      { transform: translate(-50%, 174px); }
-.assembly-stage-card.is-exploded .layer-bottom-bun { transform: translate(-50%, 224px); }
+.assembly-stage-card.is-exploded .layer-top-bun    { transform: translate(-50%, -22px); opacity: 1; }
+.assembly-stage-card.is-exploded .layer-tomato     { transform: translate(-50%, 36px); opacity: 1; }
+.assembly-stage-card.is-exploded .layer-lettuce    { transform: translate(-50%, 86px); opacity: 1; }
+.assembly-stage-card.is-exploded .layer-cheese     { transform: translate(-50%, 132px); opacity: 1; }
+.assembly-stage-card.is-exploded .layer-patty      { transform: translate(-50%, 174px); opacity: 1; }
+.assembly-stage-card.is-exploded .layer-bottom-bun { transform: translate(-50%, 224px); opacity: 1; }
 
 .assembly-chips {
   display: grid;

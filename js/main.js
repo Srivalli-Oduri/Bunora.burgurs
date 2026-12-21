@@ -232,6 +232,59 @@
     const dotsWrap = document.getElementById("heroDots");
     const heroContent = document.getElementById("heroContent");
     const burgerPhoto = document.getElementById("burgerPhoto");
+    const heroAssemblyStage = document.getElementById("heroAssemblyStage");
+    const heroSliceStage = document.getElementById("heroSliceStage");
+    const heroDropOrder = ["bottom-bun", "patty", "cheese", "lettuce", "tomato", "top-bun"];
+    let heroDropTimers = [];
+
+    function playHeroLayerDrop() {
+      heroDropTimers.forEach((t) => clearTimeout(t));
+      heroDropTimers = [];
+      if (!heroAssemblyStage) return;
+
+      const hLayers = heroAssemblyStage.querySelectorAll(".hero-layer");
+      hLayers.forEach((l) => {
+        l.classList.add("no-anim");
+        l.classList.remove("is-dropped");
+      });
+      void heroAssemblyStage.offsetWidth;
+      hLayers.forEach((l) => l.classList.remove("no-anim"));
+
+      heroDropOrder.forEach((name, index) => {
+        const t = setTimeout(() => {
+          const el = heroAssemblyStage.querySelector(`.hero-layer[data-layer="${name}"]`);
+          if (el) el.classList.add("is-dropped");
+        }, 100 + index * 220);
+        heroDropTimers.push(t);
+      });
+    }
+
+    function playHeroSliceDrop(imageSrc, altText) {
+      heroDropTimers.forEach((t) => clearTimeout(t));
+      heroDropTimers = [];
+      if (!heroSliceStage) return;
+
+      const slices = heroSliceStage.querySelectorAll(".hero-slice");
+      slices.forEach((s) => {
+        const im = s.querySelector("img");
+        if (im) {
+          im.src = imageSrc;
+          im.alt = altText || "BUNORA Burger";
+        }
+        s.classList.add("no-anim");
+        s.classList.remove("is-dropped");
+      });
+      void heroSliceStage.offsetWidth;
+      slices.forEach((s) => s.classList.remove("no-anim"));
+
+      for (let i = 1; i <= 6; i++) {
+        const t = setTimeout(() => {
+          const el = heroSliceStage.querySelector(`.hero-slice[data-slice="${i}"]`);
+          if (el) el.classList.add("is-dropped");
+        }, 90 + (i - 1) * 210);
+        heroDropTimers.push(t);
+      }
+    }
 
     function applySlide(idx) {
       current = (idx + slides.length) % slides.length;
@@ -252,12 +305,23 @@
         heroContent.classList.add("hero-text-swap");
       }
 
-      if (imgEl && frameEl) {
-        imgEl.src = s.heroImage;
-        frameEl.classList.toggle("is-cutout", s.heroImage.endsWith(".png"));
-        frameEl.classList.remove("hero-photo-swap");
-        void frameEl.offsetWidth;
-        frameEl.classList.add("hero-photo-swap");
+      if (frameEl) {
+        if (current === 0) {
+          frameEl.classList.add("is-layer-hero", "is-cutout");
+          frameEl.classList.remove("is-slice-hero");
+          playHeroLayerDrop();
+        } else {
+          heroDropTimers.forEach((t) => clearTimeout(t));
+          heroDropTimers = [];
+          frameEl.classList.remove("is-layer-hero", "is-slice-hero", "is-cutout");
+          if (imgEl) {
+            imgEl.src = s.heroImage;
+            imgEl.alt = s.title;
+            frameEl.classList.remove("hero-photo-swap");
+            void frameEl.offsetWidth;
+            frameEl.classList.add("hero-photo-swap");
+          }
+        }
       }
 
       // Swap left & right floating ingredients dynamically on every slide change!
@@ -297,6 +361,9 @@
     if (prevBtn) prevBtn.addEventListener("click", () => { applySlide(current - 1); resetAuto(); });
     if (nextBtn) nextBtn.addEventListener("click", () => { applySlide(current + 1); resetAuto(); });
 
+    // Kick off sequential layer-drop on initial Slide 1 load after preloader clears
+    setTimeout(() => playHeroLayerDrop(0), 650);
+
     let autoTimer = setInterval(() => applySlide(current + 1), 6500);
     function resetAuto() { clearInterval(autoTimer); autoTimer = setInterval(() => applySlide(current + 1), 6500); }
 
@@ -321,7 +388,7 @@
     });
   }
 
-  /* ---------- Burger Assembly Animation ---------- */
+  /* ---------- Burger Assembly Animation (Sequential Bottom-to-Top Drop) ---------- */
   function initBurgerAssembly() {
     const stage = document.getElementById("assemblyStageCard");
     if (!stage) return;
@@ -330,36 +397,87 @@
     const replayBtn = document.getElementById("assemblyReplayBtn");
     const stepItems = document.querySelectorAll(".assembly-step-item");
     const layers = stage.querySelectorAll(".assembly-layer");
+    const dropOrder = ["bottom-bun", "patty", "cheese", "lettuce", "tomato", "top-bun"];
+    let dropTimers = [];
+    let hasPlayedOnce = false;
+
+    function clearDropTimers() {
+      dropTimers.forEach((t) => clearTimeout(t));
+      dropTimers = [];
+    }
+
+    function runSequentialDrop() {
+      clearDropTimers();
+      stage.classList.remove("is-exploded");
+      if (toggleBtn) toggleBtn.innerHTML = '<i class="bi bi-arrows-expand"></i> Explode Layers';
+
+      // Snap cleanly to pre-drop state without animating backward
+      layers.forEach((l) => {
+        l.classList.add("no-anim");
+        l.classList.remove("is-dropped");
+      });
+      void stage.offsetWidth;
+      layers.forEach((l) => l.classList.remove("no-anim"));
+      stepItems.forEach((s) => s.classList.remove("active"));
+
+      // Drop layers one by one from base upward
+      dropOrder.forEach((layerName, index) => {
+        const timer = setTimeout(() => {
+          const layerEl = stage.querySelector(`.assembly-layer[data-layer="${layerName}"]`);
+          const chipEl = document.querySelector(`.assembly-step-item[data-layer="${layerName}"]`);
+          if (layerEl) layerEl.classList.add("is-dropped");
+          stepItems.forEach((s) => s.classList.remove("active"));
+          if (chipEl) chipEl.classList.add("active");
+
+          if (index === dropOrder.length - 1) {
+            const clearHighlight = setTimeout(() => {
+              stepItems.forEach((s) => s.classList.remove("active"));
+            }, 650);
+            dropTimers.push(clearHighlight);
+          }
+        }, index * 270);
+        dropTimers.push(timer);
+      });
+    }
 
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => { if (entry.isIntersecting) stage.classList.add("is-assembled"); });
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasPlayedOnce) {
+            hasPlayedOnce = true;
+            runSequentialDrop();
+          }
+        });
       },
-      { threshold: 0.15 }
+      { threshold: 0.2 }
     );
     io.observe(stage);
 
     if (toggleBtn) {
       toggleBtn.addEventListener("click", () => {
-        stage.classList.add("is-assembled");
+        clearDropTimers();
+        layers.forEach((l) => l.classList.add("is-dropped"));
         const exploded = stage.classList.toggle("is-exploded");
         toggleBtn.innerHTML = exploded ? '<i class="bi bi-layers-half"></i> Assemble Burger' : '<i class="bi bi-arrows-expand"></i> Explode Layers';
       });
     }
+
     if (replayBtn) {
       replayBtn.addEventListener("click", () => {
-        stage.classList.remove("is-exploded", "is-assembled");
-        if (toggleBtn) toggleBtn.innerHTML = '<i class="bi bi-arrows-expand"></i> Explode Layers';
-        setTimeout(() => stage.classList.add("is-assembled"), 140);
+        hasPlayedOnce = true;
+        runSequentialDrop();
       });
     }
+
     stepItems.forEach((item) => {
       item.addEventListener("mouseenter", () => {
         const target = item.dataset.layer;
         stepItems.forEach((s) => s.classList.remove("active"));
         item.classList.add("active");
-        stage.classList.add("is-assembled");
-        layers.forEach((l) => { l.style.filter = l.dataset.layer === target ? "brightness(1.15) scale(1.04)" : "brightness(0.84)"; });
+        layers.forEach((l) => {
+          l.classList.add("is-dropped");
+          l.style.filter = l.dataset.layer === target ? "brightness(1.15) scale(1.04)" : "brightness(0.84)";
+        });
       });
       item.addEventListener("mouseleave", () => {
         layers.forEach((l) => { l.style.filter = ""; });

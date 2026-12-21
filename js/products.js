@@ -237,28 +237,28 @@ window.BUNORA_HERO_SLIDES = [
     accent: "#ffd0a0"
   },
   {
-    productId: "ultimate-loaded-burger",
-    eyebrow: "SMOKEHOUSE CROWN · TRIPLE STACK",
-    title: "Ultimate Loaded Burger",
-    heroImage: "images/burgers/ultimate-loaded-burger.jpg",
+    productId: "crispy-chicken-burger",
+    eyebrow: "BUTTERMILK CRUNCH · GOLDEN CRISPY",
+    title: "Crispy Chicken Burger",
+    heroImage: "images/burgers/crispy-chicken-burger.jpg",
     leftIngredient: "images/ingredients/lettuce.png",
     leftAlt: "Crisp Garden Lettuce",
     rightIngredient: "images/ingredients/cheese.png",
     rightAlt: "Molten Cheddar Cheese",
-    orbitText: "CRISPY BACON • TRUFFLE GLAZE • DOUBLE PATTY • GOLDEN BRIOCHE •",
+    orbitText: "BUTTERMILK CRISP • HOT HONEY • HERB SLAW • BRIOCHE •",
     bg: "linear-gradient(135deg, #280a18, #8d1d42, #37091e)",
     accent: "#ffc0d0"
   },
   {
-    productId: "veggie-supreme-burger",
-    eyebrow: "GARDEN HARVEST · ARTISAN CRAFT",
-    title: "Veggie Supreme Burger",
-    heroImage: "images/burgers/veggie-supreme-burger.jpg",
+    productId: "bbq-bacon-burger",
+    eyebrow: "SMOKEHOUSE CROWN · HICKORY GLAZE",
+    title: "BBQ Bacon Burger",
+    heroImage: "images/burgers/bbq-bacon-hero.jpg",
     leftIngredient: "images/ingredients/top-bun.png",
     leftAlt: "Golden Brioche Bun",
     rightIngredient: "images/ingredients/lettuce.png",
     rightAlt: "Fresh Butter Lettuce",
-    orbitText: "CRISPY QUINOA • HASS AVOCADO • GARDEN GREENS • SUN-DRIED PESTO •",
+    orbitText: "SMOKED BACON • HICKORY BBQ • AGED CHEDDAR • BRIOCHE •",
     bg: "linear-gradient(135deg, #35200d, #82602d, #39210e)",
     accent: "#f5d99b"
   }
